@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- A JavaScript API demo: a simulated game of Blackjack driven by the Deck of Cards API. -->
+        <!-- Created by Grant Katanick with the help of Professor Landon Kearns. -->
+        <meta charset="UTF-8">
+        <title>RoboJack's</title>
+        <!-- Avatars from the Dicebear API (https://www.dicebear.com/), Bottts style. -->
+        <link rel="icon" href="https://api.dicebear.com/9.x/bottts/svg?seed=jacks">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            *{
+                background-color: seagreen;
+                text-align: center;
+            }
+            .jack {
+                float: left;
+                width: 20vw;
+                height: 25vh;
+            }
+            div img {
+                width: 15vw;
+                height: 23vh;
+            }
+            .table {
+                float: left;
+                background-color: lightgreen;
+                width: 45vw;
+                height: 62vh;
+            }
+            .hand{
+                float: right;
+                background-color: lightgreen;
+                width: 45vw;
+                height: 62vh;
+            }
+            h5{
+                background-color: lightgreen;
+            }
+            h6{
+                background-color: lightgreen;
+            }
+            .user{
+                float: right;
+                width: 20vw;
+                height: 25vh;
+            }
+            header{
+                margin-bottom: 15vh;
+                border-bottom: solid darkorange .5em;
+            }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <header>
+            <div><img src="https://api.dicebear.com/9.x/bottts/svg?seed=jacks" class="jack" alt="RoboJack"></div>
+            <div><img src="https://api.dicebear.com/9.x/bottts/svg?seed=you" class="user" alt="Player"></div>
+            <h1>RoboJack's</h1>
+            <p>Welcome to RoboJack's Black Jack game</p>
+        </header>
+        <main>
+            <div>
+                <div id="button"><button type= "button" id="b" onclick="startGame()">New Game?</button></div>
+                <div class="table"><h5>Table</h5><h6>Count:</h6><img src="https://deckofcardsapi.com/static/img/back.png" id="cardback"></div>
+                <div class="hand"><h5>Player's Hand</h5><h6>Count:</h6></div>
+            </div>
+            <script src="game.js"></script>
+        </main>
+    </body>
+</html>

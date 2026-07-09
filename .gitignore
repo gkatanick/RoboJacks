@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Test output
+playwright-report/
+test-results/
+
+# Tooling and AI workflow artifacts
+.superpowers/
+.claude/
+.worktrees/
+
+# Editor / IDE
+.vs/
+.vscode/
+.idea/
+*.pid
+
+# OS junk
+.DS_Store
+Thumbs.db
