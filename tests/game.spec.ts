@@ -163,3 +163,16 @@ test.describe('RoboJacks Blackjack', () => {
     expect(errors.filter(e => !e.includes('favicon') && !e.includes('404'))).toHaveLength(0);
   });
 });
+
+test.describe('Mobile layout', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+
+  test('no horizontal overflow and the panels stack on a phone', async ({ page }) => {
+    await page.goto('/');
+    const overflow = await page.evaluate(() => document.body.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+    const t = await page.locator('.table').boundingBox();
+    const h = await page.locator('.hand').boundingBox();
+    expect(h!.y).toBeGreaterThan(t!.y + t!.height - 5); // hand sits below the table, not beside it
+  });
+});

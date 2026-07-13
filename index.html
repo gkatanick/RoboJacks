@@ -9,59 +9,91 @@
         <link rel="icon" href="https://api.dicebear.com/9.x/bottts/svg?seed=jacks">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
-            *{
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
                 background-color: seagreen;
+                color: #10331f;
                 text-align: center;
+                font-family: system-ui, sans-serif;
             }
-            .jack {
-                float: left;
-                width: 20vw;
-                height: 25vh;
+            header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 8px 20px;
+                padding: 12px 16px;
+                border-bottom: solid darkorange .35em;
             }
-            div img {
-                width: 15vw;
-                height: 23vh;
+            .jack, .user {
+                width: 80px;
+                height: auto;
+                flex: 0 0 auto;
             }
-            .table {
-                float: left;
+            .title { flex: 1 1 auto; min-width: 200px; }
+            .title h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.4rem); }
+            .title p { margin: 4px 0 0; }
+            header h2 { flex: 1 1 100%; margin: 8px 0 0; }
+
+            #button {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+                margin: 16px 0;
+            }
+            button {
+                background-color: #10331f;
+                color: whitesmoke;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 18px;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+            button:hover, button:focus { background-color: #1c5c38; }
+
+            .panels {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 0 14px 28px;
+            }
+            .table, .hand {
                 background-color: lightgreen;
-                width: 45vw;
-                height: 62vh;
+                border-radius: 10px;
+                padding: 14px;
+                flex: 1 1 320px;
+                max-width: 460px;
+                min-height: 240px;
             }
-            .hand{
-                float: right;
-                background-color: lightgreen;
-                width: 45vw;
-                height: 62vh;
-            }
-            h5{
-                background-color: lightgreen;
-            }
-            h6{
-                background-color: lightgreen;
-            }
-            .user{
-                float: right;
-                width: 20vw;
-                height: 25vh;
-            }
-            header{
-                margin-bottom: 15vh;
-                border-bottom: solid darkorange .5em;
+            .table h5, .hand h5 { margin: 0 0 6px; font-size: 1.1rem; }
+            .table h6, .hand h6 { margin: 0 0 10px; font-size: 1rem; }
+            .table img, .hand img {
+                height: clamp(96px, 26vw, 150px);
+                width: auto;
+                margin: 4px;
+                vertical-align: top;
+                border-radius: 6px;
             }
         </style>
         <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
     </head>
     <body>
         <header>
-            <div><img src="https://api.dicebear.com/9.x/bottts/svg?seed=jacks" class="jack" alt="RoboJack"></div>
-            <div><img src="https://api.dicebear.com/9.x/bottts/svg?seed=you" class="user" alt="Player"></div>
-            <h1>RoboJack's</h1>
-            <p>Welcome to RoboJack's Black Jack game</p>
+            <img src="https://api.dicebear.com/9.x/bottts/svg?seed=jacks" class="jack" alt="RoboJack">
+            <div class="title">
+                <h1>RoboJack's</h1>
+                <p>Welcome to RoboJack's Black Jack game</p>
+            </div>
+            <img src="https://api.dicebear.com/9.x/bottts/svg?seed=you" class="user" alt="Player">
         </header>
         <main>
-            <div>
-                <div id="button"><button type= "button" id="b" onclick="startGame()">New Game?</button></div>
+            <div id="button"><button type="button" id="b" onclick="startGame()">New Game?</button></div>
+            <div class="panels">
                 <div class="table"><h5>Table</h5><h6>Count:</h6><img src="https://deckofcardsapi.com/static/img/back.png" id="cardback"></div>
                 <div class="hand"><h5>Player's Hand</h5><h6>Count:</h6></div>
             </div>
